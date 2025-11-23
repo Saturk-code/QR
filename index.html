@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Generator | Исследование QR-кодов</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="t.png" type="image/x-icon">
+</head>
+<body>
+    <div class="mobile-header">
+        <div class="mobile-logo">
+            <div class="mobile-logo-icon">QR</div>
+            <span>Генератор QR-кодов</span>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+        <a href="#generator" class="mobile-nav-item">Генератор</a>
+        <a href="#preview" class="mobile-nav-item">Превью</a>
+        <a href="#info" class="mobile-nav-item">О проекте</a>
+        <a href="#creator" class="mobile-nav-item">Автор</a>
+    </div>
+
+    <div class="container">
+        <header class="desktop-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <div class="qr-pattern-small"></div>
+                    <span>QR</span>
+                </div>
+                <div>
+                    <h1>Генератор QR-кодов</h1>
+                    <p class="subtitle">Исследовательский проект по созданию и применению QR-кодов</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="generator-card" id="generator">
+                <h2 class="card-title">
+                    Создайте QR-код
+                </h2>
+
+                <form id="qr-form">
+                    <div class="form-group">
+                        <label for="data-type">
+                            Тип данных:
+                        </label>
+                        <select id="data-type" class="mobile-select">
+                            <option value="url">URL-ссылка</option>
+                            <option value="text">Текст</option>
+                            <option value="contact"> Контакт vCard</option>
+                            <option value="wifi"> Wi-Fi подключение</option>
+                            <option value="email"> Электронная почта</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="url-input">
+                        <label for="url">Ссылка:</label>
+                        <input type="url" id="url" placeholder="https://example.com" class="mobile-input">
+                    </div>
+
+                    <div class="form-group hidden" id="text-input">
+                        <label for="text">Текст:</label>
+                        <textarea id="text" placeholder="Введите любой текст..." class="mobile-textarea"></textarea>
+                    </div>
+
+                    <div class="form-group hidden" id="contact-input">
+                        <label for="name">Имя:</label>
+                        <input type="text" id="name" placeholder="Иван Иванов" class="mobile-input">
+                        <label for="phone">Телефон:</label>
+                        <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" class="mobile-input">
+                        <label for="email-contact">Email:</label>
+                        <input type="email" id="email-contact" placeholder="example@mail.ru" class="mobile-input">
+                    </div>
+
+                    <div class="form-group hidden" id="wifi-input">
+                        <label for="ssid">Имя сети (SSID):</label>
+                        <input type="text" id="ssid" placeholder="MyWiFi" class="mobile-input">
+                        <label for="password">Пароль:</label>
+                        <input type="text" id="password" placeholder="ПарольWiFi" class="mobile-input">
+                        <label for="encryption">Тип шифрования:</label>
+                        <select id="encryption" class="mobile-select">
+                            <option value="WPA">WPA/WPA2</option>
+                            <option value="WEP">WEP</option>
+                            <option value="nopass">Без пароля</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group hidden" id="email-input">
+                        <label for="email-address">Email получателя:</label>
+                        <input type="email" id="email-address" placeholder="recipient@mail.ru" class="mobile-input">
+                        <label for="subject">Тема письма:</label>
+                        <input type="text" id="subject" placeholder="Тема письма" class="mobile-input">
+                        <label for="body">Текст письма:</label>
+                        <textarea id="body" placeholder="Текст вашего письма..." class="mobile-textarea"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="error-level">
+                            Уровень коррекции ошибок:
+                        </label>
+                        <select id="error-level" class="mobile-select">
+                            <option value="L">L - Низкий (7% повреждений)</option>
+                            <option value="M" selected>M - Средний (15% повреждений)</option>
+                            <option value="Q">Q - Высокий (25% повреждений)</option>
+                            <option value="H">H - Максимальный (30% повреждений)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mobile-btn">
+                        Сгенерировать QR-код
+                    </button>
+
+                    <div class="mobile-quick-actions">
+                        <button type="button" class="quick-btn" data-example="url">Пример URL</button>
+                        <button type="button" class="quick-btn" data-example="text">Пример текста</button>
+                        <button type="button" class="quick-btn" data-example="contact">Пример контакта</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="preview-card" id="preview">
+                <h2 class="card-title">
+                    Предпросмотр QR-кода
+                </h2>
+                <div class="preview-container">
+                    <div class="placeholder" id="placeholder">
+                        <p>Ваш QR-код появится здесь</p>
+                        <small>Отсканируйте код камерой телефона</small>
+                    </div>
+                    <div id="qrcode"></div>
+                </div>
+                <div class="action-buttons">
+                    <button id="download-btn" class="btn btn-accent mobile-btn" disabled>
+                        Скачать PNG
+                    </button>
+                    <button id="reset-btn" class="btn btn-secondary mobile-btn">
+                        Сбросить
+                    </button>
+                </div>
+                <div class="qr-info" id="qr-info">
+                    <div class="info-item">
+                        <span class="label">Размер:</span>
+                        <span id="size-info">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Версия:</span>
+                        <span id="version-info">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Тип:</span>
+                        <span id="type-info">-</span>
+                    </div>
+                </div>
+
+                <div class="mobile-scan-hint">
+                    <div class="scan-icon">📸</div>
+                    <p>Наведите камеру телефона на QR-код для сканирования</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section" id="info">
+            <h2 class="card-title">
+                О проекте "QR-коды. Их создание и применение"
+            </h2>
+            <p class="project-description">Этот сайт является практической частью индивидуального проекта, посвященного комплексному изучению технологии QR-кодов, методов их создания и применения в современном цифровом мире.</p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">💡</div>
+                    <h3>Технология QR-кодов</h3>
+                    <p>QR-код — это матричный двумерный штрихкод, способный хранить различную информацию. Благодаря системе коррекции ошибок QR-коды остаются читаемыми даже при частичном повреждении.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🛡️</div>
+                    <h3>Коррекция ошибок</h3>
+                    <p>Алгоритм Рида-Соломона позволяет исправлять до 30% повреждений площади кода. Уровни коррекции: L (7%), M (15%), Q (25%), H (30%).</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🌍</div>
+                    <h3>Сферы применения</h3>
+                    <p>От платежных систем и логистики до образования и культурных проектов. QR-коды стали неотъемлемой частью цифровой трансформации.</p>
+                </div>
+            </div>
+
+            <div class="mobile-features">
+                <h3>Преимущества нашего генератора:</h3>
+                <div class="features-grid">
+                    <div class="feature">
+                        <span class="feature-icon">🚀</span>
+                        <span class="feature-text">Быстрая генерация</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📱</span>
+                        <span class="feature-text">Оптимизация для телефона</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🎨</span>
+                        <span class="feature-text">Простой интерфейс</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🔒</span>
+                        <span class="feature-text">Безопасность данных</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer id="creator">
+            <div class="creator-section">
+                <div class="creator">
+                    <div class="creator-avatar">
+                        <span>АР</span>
+                    </div>
+                    <div class="creator-info">
+                        <h3>Хибатуллин Арслан Ришатович</h3>
+                        <p>Учащийся 11-А класса, МАОУ Школа №14 г. Уфа</p>
+                        <p class="project-theme">Индивидуальный проект "QR-коды. Их создание и применение"</p>
+                    </div>
+                </div>
+                <div class="supervisor">
+                    <p><strong>Руководитель:</strong> Галиуллина Дамира Дамировна</p>
+                    <p><strong>Год:</strong> 2026</p>
+                    <p><strong>Город:</strong> Уфа, Республика Башкортостан</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Уфа, Республика Башкортостан | Индивидуальный проект</p>
+                <div class="mobile-footer-actions">
+                    <button class="footer-btn" onclick="scrollToTop()"> Наверх</button>
+                    <button class="footer-btn" onclick="generateQRCode()"> Создать QR</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Мобильное плавающее меню -->
+    
+
+    <script src="script.js"></script>
+    <!-- Добавляем CDN-ссылку на библиотеку qrcode.min.js для предварительной загрузки -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" as="script">
+</body>
+</html>
